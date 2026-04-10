@@ -2,6 +2,7 @@
 
 echo "|***INICIALIZANDO CONFIGURAÇÃO PRÉ-DETERMINADA PARA INFRAESTRUTURA***|"
 
+echo -e "|==CRIANDO DIRETÓRIOS...==|\n \n"
 mkdir /publico /adm /ven /sec #criando diretórios na raiz
 
 #criação de grupos
@@ -9,6 +10,8 @@ mkdir /publico /adm /ven /sec #criando diretórios na raiz
 groupadd GRP_ADM
 groupadd GRP_VEN
 groupadd GRP_SEC
+
+echo -e "\n|==CRIANDO USUÁRIOS PADRÃO...==|\n\n"
 
 #criação de usuarios e tribuição em seus próprios grupos
 #adm
@@ -43,6 +46,7 @@ passwd -x 10 rogerio
 useradd amanda -c "Amanda Salah" -s /bin/bash -m -G GRP_SEC -p $(openssl passwd -6 Senha123)
 passwd -x 10 amanda
 
+echo -e "\n|==ATRIBUINDO PERMISSÕES AOS USUÁRIOS...==|\n\n"
 #controle de permissões
 
 chmod 777 /publico
@@ -51,3 +55,11 @@ chown root:GRP_VEN /ven
 chown root:GRP_SEC /sec
 
 chmod 770 /adm /ven /sec
+
+echo -e "\n|==CONCLUÍDO==|\n\n"
+
+echo "            *"
+echo " *        *"
+echo "  *     *"
+echo "   *  *"
+echo -e "    *\n"
